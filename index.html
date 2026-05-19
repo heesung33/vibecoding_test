@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="stars" id="stars"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="landing">
+        <h1>TETRIS</h1>
+        <p class="subtitle">Classic Block Puzzle Game</p>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>조작법</h3>
+                <table>
+                    <tr><td>← →</td><td>좌우 이동</td></tr>
+                    <tr><td>↑</td><td>회전</td></tr>
+                    <tr><td>↓</td><td>소프트 드롭</td></tr>
+                    <tr><td>Space</td><td>하드 드롭</td></tr>
+                    <tr><td>P</td><td>일시정지</td></tr>
+                </table>
+            </div>
+
+            <div class="info-card">
+                <h3>점수 계산</h3>
+                <table>
+                    <tr><td>1줄</td><td>100 × 레벨</td></tr>
+                    <tr><td>2줄</td><td>300 × 레벨</td></tr>
+                    <tr><td>3줄</td><td>500 × 레벨</td></tr>
+                    <tr><td>4줄</td><td>800 × 레벨</td></tr>
+                    <tr><td>소프트</td><td>+1점/칸</td></tr>
+                    <tr><td>하드</td><td>+2점/칸</td></tr>
+                </table>
+            </div>
+
+            <div class="info-card">
+                <h3>블록 종류</h3>
+                <div class="blocks">
+                    <div class="block-preview" style="background:#00f0f0"></div>
+                    <div class="block-preview" style="background:#0000f0"></div>
+                    <div class="block-preview" style="background:#f0a000"></div>
+                    <div class="block-preview" style="background:#f0f000"></div>
+                    <div class="block-preview" style="background:#00f000"></div>
+                    <div class="block-preview" style="background:#a000f0"></div>
+                    <div class="block-preview" style="background:#f00000"></div>
+                </div>
+                <table style="margin-top:10px">
+                    <tr><td>I</td><td>J</td><td>L</td><td>O</td></tr>
+                    <tr><td>S</td><td>T</td><td>Z</td><td></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <button class="start-btn" onclick="location.href='game.html'">게임 시작</button>
+    </div>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.animationDuration = (1.5 + Math.random()) + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
